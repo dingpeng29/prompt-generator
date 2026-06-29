@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI提示词生成器 - 免费Prompt模板库，让AI更好用</title>
+<meta name="description" content="免费AI提示词(Prompt)模板库，覆盖写作、编程、营销、设计、办公、学习6大场景。选择场景一键复制高质量提示词，让ChatGPT/Claude/DeepSeek更好用。">
+<meta name="keywords" content="AI提示词,Prompt模板,提示词生成器,AI写作提示词,ChatGPT提示词,Claude提示词">
+<link rel="canonical" href="https://dingpeng29.github.io/prompt-generator/">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--text:#1e293b;--sub:#64748b;--border:#e2e8f0;--blue:#2563eb;--blue-bg:#eff6ff;--green:#10b981;--orange:#f59e0b;--purple:#7c3aed;--radius:12px;--shadow:0 1px 3px rgba(0,0,0,.06);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Microsoft YaHei','PingFang SC',-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.topbar .logo{font-size:18px;font-weight:800;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.topbar .nav{display:flex;gap:12px;align-items:center;}
+.topbar .nav a{font-size:13px;color:var(--sub);text-decoration:none;padding:6px 12px;border-radius:6px;}
+.topbar .nav a:hover{background:var(--bg);}
+.topbar .nav a.cta{background:var(--blue);color:#fff;font-weight:600;}
+.container{max-width:1100px;margin:0 auto;padding:24px 20px;}
+.hero{text-align:center;padding:28px 0 20px;}
+.hero h1{font-size:30px;font-weight:800;}
+.hero p{color:var(--sub);font-size:14px;margin-top:6px;}
+.search-box{max-width:500px;margin:16px auto 0;position:relative;}
+.search-box input{width:100%;padding:12px 16px 12px 42px;border:2px solid var(--border);border-radius:50px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s;}
+.search-box input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.08);}
+.search-box .sicon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:16px;}
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0;}
+.cat-tab{padding:8px 18px;border-radius:50px;border:1.5px solid var(--border);background:#fff;color:var(--sub);cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:all .2s;white-space:nowrap;}
+.cat-tab:hover{border-color:var(--blue);color:var(--blue);}
+.cat-tab.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cat-tab .count{font-size:11px;font-weight:400;opacity:.7;margin-left:2px;}
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:24px;}
+.prompt-card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;flex-direction:column;transition:all .2s;position:relative;}
+.prompt-card:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(37,99,235,.1);}
+.prompt-card .pcat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:inline-block;padding:2px 8px;border-radius:4px;}
+.cat-write .pcat{background:#eff6ff;color:#2563eb;}
+.cat-code .pcat{background:#f0fdf4;color:#16a34a;}
+.cat-market .pcat{background:#fef3c7;color:#d97706;}
+.cat-design .pcat{background:#f3e8ff;color:#7c3aed;}
+.cat-office .pcat{background:#fce7f3;color:#db2777;}
+.cat-learn .pcat{background:#e0f2fe;color:#0284c7;}
+.prompt-card h3{font-size:14px;font-weight:700;margin-bottom:4px;}
+.prompt-card .pdesc{font-size:12px;color:var(--sub);margin-bottom:10px;flex:1;}
+.prompt-card .prompt-body{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:12px;font-family:'SF Mono','Consolas','Monaco',monospace;line-height:1.7;color:var(--text);max-height:120px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;position:relative;}
+.prompt-card .prompt-body .placeholder{background:#dbeafe;color:#1e40af;padding:1px 4px;border-radius:3px;font-style:italic;}
+.prompt-card .btn-row{display:flex;gap:8px;margin-top:10px;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all .2s;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:#1d4ed8;}
+.btn-outline{border:1.5px solid var(--border);background:#fff;color:var(--text);}
+.btn-outline:hover{background:var(--bg);}
+.btn-sm{padding:5px 12px;font-size:11px;}
+.copied-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 24px;border-radius:50px;font-size:13px;font-weight:600;z-index:200;opacity:0;transition:opacity .3s;}
+.copied-toast.show{opacity:1;}
+.empty-state{text-align:center;padding:60px 20px;color:var(--sub);}
+.empty-state .eicon{font-size:48px;margin-bottom:12px;}
+.upsell{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:24px;border-radius:var(--radius);text-align:center;margin:20px 0;}
+.upsell h3{font-size:16px;margin-bottom:6px;}
+.upsell p{font-size:13px;color:#94a3b8;margin-bottom:12px;}
+.upsell .price{font-size:28px;font-weight:800;color:#60a5fa;}
+.upsell .price .orig{font-size:16px;color:#64748b;text-decoration:line-through;margin-right:8px;}
+.upsell .features{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:14px 0;font-size:12px;color:#cbd5e1;}
+.upsell .features span::before{content:"✓ ";color:var(--green);}
+.upsell .btn{background:#60a5fa;color:#1e293b;font-size:14px;padding:10px 28px;text-decoration:none;}
+.upsell .btn:hover{background:#93bbfd;}
+.donate-box{text-align:center;padding:16px;margin-top:24px;background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:var(--radius);border:1px solid #fcd34d;}
+.donate-box span{color:#92400e;font-size:13px;font-weight:600;}
+.donate-box a{display:inline-block;margin-left:8px;background:#f59e0b;color:#fff;padding:6px 18px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:700;}
+.powered{text-align:center;padding:24px;color:var(--sub);font-size:12px;border-top:1px solid var(--border);margin-top:32px;}
+.powered a{color:var(--blue);text-decoration:none;}
+@media(max-width:640px){.prompt-grid{grid-template-columns:1fr;}.hero h1{font-size:24px;}.cat-tabs{gap:4px;}.cat-tab{padding:6px 12px;font-size:11px;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+<a class="logo" href="/">✨ AI提示词生成器</a>
+<div class="nav">
+<a href="/">🏠 工具箱</a>
+<a href="/resume-builder/">📄 简历生成</a>
+<a href="/resume-templates/">💎 模板商店</a>
+<a class="cta" href="https://afdian.com/a/toolboxpro" target="_blank">🔥 200+高级提示词 ¥19.9</a>
+</div>
+</div>
+
+<div class="container">
+<div class="hero">
+<h1>AI 提示词生成器</h1>
+<p>覆盖6大场景的免费Prompt模板库，选择场景 → 复制提示词 → 粘贴到任意AI工具即可使用</p>
+<div class="search-box">
+<span class="sicon">🔍</span>
+<input type="text" id="searchInput" placeholder="搜索提示词...（如：周报、代码审查、文案）" oninput="filterPrompts()">
+</div>
+</div>
+
+<div class="cat-tabs">
+<button class="cat-tab active" data-cat="all" onclick="selectCategory('all',this)">全部<span class="count">(30)</span></button>
+<button class="cat-tab" data-cat="office" onclick="selectCategory('office',this)">💼 办公效率<span class="count">(6)</span></button>
+<button class="cat-tab" data-cat="write" onclick="selectCategory('write',this)">✍️ 写作创作<span class="count">(6)</span></button>
+<button class="cat-tab" data-cat="code" onclick="selectCategory('code',this)">💻 编程开发<span class="count">(6)</span></button>
+<button class="cat-tab" data-cat="market" onclick="selectCategory('market',this)">📣 营销推广<span class="count">(5)</span></button>
+<button class="cat-tab" data-cat="learn" onclick="selectCategory('learn',this)">📚 学习成长<span class="count">(4)</span></button>
+<button class="cat-tab" data-cat="design" onclick="selectCategory('design',this)">🎨 设计创意<span class="count">(3)</span></button>
+</div>
+
+<div class="prompt-grid" id="promptGrid"></div>
+<div class="empty-state" id="emptyState" style="display:none;">
+<div class="eicon">🔍</div>
+<p>没有匹配的提示词，试试其他关键词</p>
+</div>
+
+<div class="upsell">
+<h3>🚀 想要更专业？获取200+高级提示词模板</h3>
+<p>覆盖更多场景：电商运营、数据分析、产品管理、自媒体、学术论文、跨境电商...</p>
+<div class="price"><span class="orig">¥49.9</span>¥19.9</div>
+<div class="features">
+<span>200+精选提示词</span><span>持续更新</span><span>中英双语</span><span>分类检索</span><span>一键复制</span>
+</div>
+<a class="btn" href="https://afdian.com/a/toolboxpro" target="_blank">立即获取高级版 →</a>
+</div>
+
+<div class="donate-box" id="donateTop">
+<span>☕ 觉得有用？</span>
+<a href="#" onclick="document.getElementById('donateTop').scrollIntoView({behavior:'smooth'});return false;">❤️ 赞赏支持</a>
+<span style="font-size:12px;color:#a16207;margin-left:4px;">让更多免费工具持续更新</span>
+</div>
+</div>
+
+<div class="powered">
+由 <a href="/">ToolBox Pro</a> 提供 · 免费在线工具 ·
+<a href="/resume-templates/">精品简历模板 ¥29.9</a> ·
+<a href="https://afdian.com/a/toolboxpro">高级提示词 ¥19.9</a>
+</div>
+
+<div class="copied-toast" id="toast">✅ 已复制，粘贴到 AI 工具中使用</div>
+
+<script>
+const prompts = [
+// === 办公效率 ===
+{cat:'office',title:'周报生成',desc:'根据工作内容自动生成专业周报',prompt:'你是一位专业的职场汇报专家。请根据以下本周工作内容，生成一份结构清晰的专业周报：\n\n本周完成工作：\n[列出本周完成的任务]\n\n下周计划：\n[列出下周计划]\n\n遇到问题：\n[列出遇到的问题]\n\n要求：\n1. 语言简洁专业，突出成果\n2. 使用 STAR 原则描述重点工作\n3. 数据量化成果\n4. 格式美观，适合直接发送'},
+{cat:'office',title:'会议纪要整理',desc:'将会议录音/笔记整理成结构化纪要',prompt:'请将以下会议内容整理成一份专业会议纪要：\n\n[粘贴会议记录或要点]\n\n格式要求：\n- 会议主题\n- 时间/地点/参会人\n- 讨论议题（按顺序）\n- 关键决策\n- 待办事项（责任人+截止时间）\n- 下次会议时间'},
+{cat:'office',title:'邮件撰写助手',desc:'根据不同场景生成专业邮件',prompt:'请帮我撰写一封[邮件场景：商务合作/求职/感谢/道歉/通知]邮件。\n\n收件人：[收件人信息]\n背景说明：[简单描述背景]\n邮件语气：[正式/半正式/亲切]\n\n要求：\n1. 主题明确，让人一眼知道内容\n2. 开头称呼得体\n3. 正文简洁，重点突出\n4. 结尾有明确的行动呼吁(Call to Action)'},
+{cat:'office',title:'PPT大纲生成',desc:'根据主题快速生成演示文稿大纲',prompt:'你是一位顶尖的演示文稿设计专家。请为主题"[输入主题]"生成一份10页左右的专业PPT大纲。\n\n每页需包含：\n1. 页面标题\n2. 核心观点（1句话）\n3. 建议的视觉呈现方式（图表/图片/对比/流程图）\n4. 关键数据或案例建议\n\n结构要求：封面→目录→背景分析→核心方案→数据支撑→案例展示→实施路径→风险应对→预期成果→总结'},
+{cat:'office',title:'简历优化',desc:'用AI优化简历描述，更专业更有吸引力',prompt:'请帮我优化以下简历中的工作经历描述，使其更加专业和有吸引力：\n\n原始描述：\n[粘贴你的简历内容]\n\n优化要求：\n1. 使用强有力的动词开头（主导/设计/实现/优化）\n2. 用数据量化成果（如：提升效率30%、节省成本50万）\n3. 突出个人贡献而非团队\n4. 符合[目标岗位]的JD关键词\n5. 每段控制在2-3行'},
+{cat:'office',title:'OKR目标设定',desc:'辅助制定符合SMART原则的OKR',prompt:'你是一位OKR管理专家。请帮我的团队制定[季度/年度]OKR。\n\n团队信息：[团队名称/职能]\n业务目标：[简述业务目标]\n\n请按照以下格式输出：\n- Objective 1：[鼓舞人心的定性目标]\n  - KR1：[可衡量的关键结果+目标值]\n  - KR2：[可衡量的关键结果+目标值]\n  - KR3：[可衡量的关键结果+目标值]\n\n要求每个KR符合SMART原则，且有明确的数据指标。'},
+
+// === 写作创作 ===
+{cat:'write',title:'公众号文章撰写',desc:'根据主题生成公众号爆款文章',prompt:'你是一位资深的新媒体主编。请根据以下主题写一篇公众号文章：\n\n主题：[输入主题]\n目标读者：[描述目标读者]\n文章风格：[专业深度/轻松幽默/情感共鸣/干货实用]\n字数要求：[1500-3000字]\n\n要求：\n1. 标题要有吸引力，包含数字或悬念\n2. 开头3秒抓住注意力（痛点/故事/数据）\n3. 正文逻辑清晰，小标题分段\n4. 每段不超过5行，留白充足\n5. 结尾有互动引导（点赞/在看/留言）'},
+{cat:'write',title:'小红书文案',desc:'生成小红书风格的种草文案',prompt:'你是一位小红书资深博主。请为以下产品/话题创作一篇小红书笔记：\n\n产品/话题：[输入内容]\n笔记风格：[种草测评/干货分享/生活vlog]\n\n要求：\n1. 标题含emoji和关键词，有吸引力\n2. 正文口语化、真实感强，像朋友在分享\n3. 适当使用小红书常用表达（绝绝子/太香了/谁懂啊）\n4. 分段清晰，每段加emoji标题\n5. 结尾5-8个相关话题标签\n6. 全文控制在500-800字'},
+{cat:'write',title:'产品文案撰写',desc:'为产品写一段高转化率的描述文案',prompt:'你是一位顶级的电商文案策划师。请为以下产品撰写高转化率的描述文案：\n\n产品名称：[产品名称]\n核心卖点：[列出3-5个核心卖点]\n目标用户：[描述目标用户]\n使用场景：[描述使用场景]\n\n请提供：\n1. 一句话slogan（直击痛点）\n2. 产品亮点（3-5条，每条包含功能+收益）\n3. 使用场景描写（让用户代入）\n4. 促单文案（限时/限量/社交证明）'},
+{cat:'write',title:'短视频脚本',desc:'生成抖音/快手短视频拍摄脚本',prompt:'你是一位爆款短视频编剧。请为主题"[输入主题]"创作一个60秒以内的短视频脚本。\n\n视频类型：[口播知识/剧情反转/产品展示/教程演示]\n目标平台：[抖音/快手/视频号]\n\n脚本格式：\n| 时间 | 画面 | 文案/台词 | BGM/音效 |\n|------|------|-----------|----------|\n\n要求：\n1. 前3秒必须有钩子（疑问/冲突/反常识）\n2. 节奏紧凑，每3-5秒有信息增量\n3. 结尾有互动引导（点赞关注/评论区）'},
+{cat:'write',title:'论文大纲生成',desc:'辅助生成学术论文结构大纲',prompt:'你是一位学术论文写作导师。请为论文主题"[输入主题]"生成一份详细的论文大纲。\n\n论文类型：[毕业论文/期刊论文/会议论文]\n目标字数：[如：1万字]\n\n大纲结构：\n- 论文题目（3个备选）\n- 摘要要点\n- 第一章 绪论（研究背景/意义/现状/方法）\n- 第二章到第N章（核心内容章节）\n- 结论与展望\n\n每章列出3-5个小节标题和1句话核心内容说明。'},
+{cat:'write',title:'故事/小说创作',desc:'辅助创意写作，突破写作瓶颈',prompt:'你是一位创意写作教练。请根据以下设定帮我创作一段故事：\n\n故事类型：[悬疑/爱情/科幻/奇幻/都市]\n核心冲突：[简述核心矛盾]\n主角简介：[简单描述主角]\n故事开头：[已有开头可粘贴，或留空让AI自由发挥]\n\n要求：\n1. 开篇有画面感，用五感描写\n2. 第一个人物出场时要有辨识度\n3. 对白要符合角色性格\n4. 控制节奏，该快则快，该慢则慢'},
+
+// === 编程开发 ===
+{cat:'code',title:'代码审查助手',desc:'让AI帮你审查代码，发现bug和优化点',prompt:'请作为资深代码审查员审查以下代码，从以下维度分析：\n\n代码：\n```\n[粘贴你的代码]\n```\n\n审查维度：\n1. 逻辑正确性 — 是否存在边界条件bug\n2. 性能优化 — 是否有更高效的写法\n3. 安全性 — SQL注入/XSS/敏感信息泄露\n4. 可维护性 — 命名规范/函数拆分/注释\n5. 最佳实践 — 是否遵循[语言/框架]的最佳实践\n\n请给出具体的优化建议和修改后的代码。'},
+{cat:'code',title:'API接口设计',desc:'辅助设计RESTful API接口',prompt:'你是一位资深后端架构师。请帮我为以下业务设计RESTful API接口：\n\n业务描述：[简述业务场景]\n数据模型：[列出核心数据字段]\n\n请输出：\n1. API端点列表（Method + Path + 描述）\n2. 请求参数（Query/Body/Path）\n3. 响应格式（JSON结构示例）\n4. 错误码设计（至少5个常见错误）\n5. 认证方式建议\n\n遵循RESTful最佳实践，接口设计偏重实用性和可维护性。'},
+{cat:'code',title:'SQL查询优化',desc:'优化慢SQL查询语句',prompt:'你是一位数据库优化专家。请帮我分析和优化以下SQL查询：\n\n当前SQL：\n```sql\n[粘贴你的SQL语句]\n```\n\n数据库：[MySQL/PostgreSQL]\n表数据量级：[如：用户表1000万行，订单表5000万行]\n\n请分析：\n1. 当前SQL的性能瓶颈\n2. 建议添加的索引（给出具体CREATE INDEX语句）\n3. 重写优化后的SQL\n4. 预估优化后的性能提升'},
+{cat:'code',title:'单元测试生成',desc:'自动为函数生成单元测试用例',prompt:'你是一位测试驱动开发专家。请为以下函数生成全面的单元测试用例：\n\n函数代码：\n```\n[粘贴你的函数代码]\n```\n\n测试框架：[Jest/Pytest/JUnit/Go testing]\n\n请覆盖：\n1. 正常输入 → 期望输出\n2. 边界值（空值/零值/最大值）\n3. 异常输入 → 期望报错\n4. 性能边界（大数据量）\n\n请输出完整可运行的测试代码，包含必要的mock和setup。'},
+{cat:'code',title:'技术方案文档',desc:'生成技术设计文档模板',prompt:'你是一位技术架构师。请帮我为以下需求撰写一份技术方案文档：\n\n需求描述：[简述需求]\n技术栈：[列出使用的技术栈]\n系统规模：[日活/并发量/数据量]\n\n文档结构：\n1. 背景与目标\n2. 核心设计思路（附带架构图描述）\n3. 数据库设计（核心表结构）\n4. 接口设计（核心API列表）\n5. 关键技术难点与解决方案\n6. 风险与应急预案\n7. 上线计划与回滚方案'},
+{cat:'code',title:'正则表达式生成',desc:'用自然语言描述需求，生成正则表达式',prompt:'你是一位正则表达式专家。请根据以下需求生成正则表达式：\n\n需求：[用中文描述你要匹配的文本规则]\n编程语言：[JavaScript/Python/Java/Go]\n\n请输出：\n1. 正则表达式\n2. 逐段解释（每个符号的含义）\n3. 匹配示例（3个应匹配的文本）\n4. 不匹配示例（3个不应匹配的文本）\n5. 性能注意事项（如有回溯风险请指出）'},
+
+// === 营销推广 ===
+{cat:'market',title:'SEO文章优化',desc:'优化文章SEO，提升搜索引擎排名',prompt:'你是一位SEO优化专家。请帮我优化以下文章的SEO表现：\n\n文章内容：\n[粘贴文章]\n\n目标关键词：[输入核心关键词]\n\n优化要求：\n1. 标题优化（含关键词，50-60字符）\n2. Meta描述（含关键词，140-160字符，有吸引力）\n3. H2/H3标题结构优化建议\n4. 关键词密度检查与调整\n5. 内链/外链建议\n6. 图片Alt文本建议'},
+{cat:'market',title:'广告文案创作',desc:'创作各平台广告投放文案',prompt:'你是一位广告创意总监。请为以下产品创作用于[投放平台：信息流/搜索/朋友圈]的广告文案：\n\n产品：[产品名称和简介]\n目标人群：[用户画像]\n预算/定位：[高端/性价比/引流款]\n\n请提供3组文案，每组包含：\n- 广告标题（不同角度：痛点/利益/好奇）\n- 描述文案（80-120字）\n- CTA按钮文案建议\n- 配图方向建议'},
+{cat:'market',title:'竞品分析报告',desc:'生成结构化的竞品分析框架',prompt:'你是一位市场分析专家。请帮我生成一份竞品分析报告框架，用于分析[产品/服务名称]的竞争格局。\n\n竞品名称：[列出2-3个主要竞品]\n\n分析维度：\n1. 产品功能对比矩阵\n2. 定价策略分析\n3. 用户体验对比（注册流程/上手难度/核心交互）\n4. 市场定位与差异化\n5. 用户口碑（好评/差评分析）\n6. 我们的竞争优势与机会点\n\n请输出可直接填写的结构化报告。'},
+{cat:'market',title:'用户画像构建',desc:'基于数据构建目标用户画像',prompt:'你是一位用户研究专家。请帮我为目标产品构建用户画像（Persona）：\n\n产品描述：[简述产品]\n已有用户数据：[年龄/性别/地域/行为特征]\n\n请生成2-3个典型用户画像，每个包含：\n- 基本信息（姓名/年龄/职业/城市）\n- 行为习惯（上网时间/常用APP/消费偏好）\n- 痛点与需求（最想解决的问题）\n- 使用场景（什么情况下会用我们的产品）\n- 决策因素（价格/品质/便利/品牌）'},
+{cat:'market',title:'品牌Slogan生成',desc:'为品牌/产品生成有记忆点的口号',prompt:'你是一位顶级品牌策划师。请为以下品牌/产品创作10个品牌Slogan：\n\n品牌名称：[品牌名]\n品牌定位：[高端/大众/年轻/专业]\n核心价值：[品牌核心价值主张]\n目标人群：[目标用户]\n\nSlogan要求：\n1. 简短有力（6-12字最佳）\n2. 有记忆点和传播力\n3. 体现品牌核心价值\n4. 避免陈词滥调\n5. 每个Slogan附一句话解释其策略思考'},
+
+// === 学习成长 ===
+{cat:'learn',title:'知识卡片生成',desc:'将复杂概念提炼为易懂的知识卡片',prompt:'你是一位知识科普专家。请将以下概念提炼为一张易懂的知识卡片：\n\n概念：[输入你想了解的概念]\n读者水平：[入门/中级/高级]\n\n卡片内容：\n1. 一句话定义\n2. 核心原理（用生活类比解释）\n3. 3个关键要点（bullet points）\n4. 一个实际案例\n5. 常见误区\n6. 延伸阅读建议'},
+{cat:'learn',title:'学习路径规划',desc:'为零基础学习者制定学习路线图',prompt:'你是一位学习规划师。请为零基础学习者制定一份[技能名称]的完整学习路径：\n\n目标技能：[如：Python编程/UI设计/数据分析]\n目标水平：[入门找工作/业余兴趣/转行]\n每周学习时间：[X小时]\n\n请输出：\n1. 学习阶段划分（每阶段目标+时间）\n2. 每阶段推荐学习资源（免费优先）\n3. 阶段性练习项目\n4. 关键里程碑检查点\n5. 常见放弃节点及应对策略'},
+{cat:'learn',title:'面试模拟训练',desc:'模拟技术/行为面试，提供答题框架',prompt:'你是一位资深面试官。请针对[岗位名称]岗位进行模拟面试：\n\n面试类型：[技术面/行为面/案例面/综合面]\n公司类型：[大厂/创业公司/外企]\n\n请提供：\n1. 5个高频面试题（含回答框架）\n2. STAR答题法示例\n3. 面试官在考察什么（每题的评估维度）\n4. 常见扣分点和避坑建议\n5. 反问面试官的问题建议'},
+{cat:'learn',title:'读书笔记框架',desc:'用AI帮你结构化整理读书笔记',prompt:'你是一位阅读导师。请根据我提供的书籍信息，生成一份结构化的读书笔记框架：\n\n书名：[书名]\n作者：[作者]\n核心主题：[书的主题]\n\n请帮我：\n1. 提炼核心观点（3-5个）\n2. 构建思维导图结构\n3. 列出值得摘抄的金句位置建议\n4. 设计3个反思问题\n5. 制定行动清单（读完后的落地计划）\n6. 推荐相关的延伸阅读'},
+
+// === 设计创意 ===
+{cat:'design',title:'UI文案优化',desc:'优化界面提示文案，提升用户体验',prompt:'你是一位UX写作专家。请帮我优化以下界面文案，使其更清晰友好：\n\n当前文案：[粘贴当前的界面文案]\n使用场景：[按钮/提示/错误信息/空状态/引导]\n产品调性：[专业严肃/温暖亲切/活泼年轻]\n\n优化要求：\n1. 简洁明了，4-10字为佳\n2. 给用户确定性和安全感\n3. 错误提示要给出解决方案而非只报错\n4. 空状态要有引导行动\n5. 保持品牌语调一致'},
+{cat:'design',title:'配色方案推荐',desc:'根据品牌调性生成配色方案',prompt:'你是一位UI/UX设计师。请为以下项目推荐3套配色方案：\n\n项目类型：[网页/SaaS/电商/金融/教育/社交]\n品牌调性：[专业/温暖/科技/自然/活泼/高端]\n目标用户：[描述用户群体]\n\n每套方案包含：\n- 主色（Primary）+ 色值\n- 辅助色（Secondary）+ 色值\n- 强调色（Accent）+ 色值\n- 背景色/文字色\n- 适用场景说明\n- 参考案例（知名产品）'},
+{cat:'design',title:'Logo创意方向',desc:'为品牌Logo设计提供创意方向',prompt:'你是一位品牌设计师。请为以下品牌提供Logo设计创意方向：\n\n品牌名称：[品牌名]\n行业：[行业]\n品牌理念：[核心理念]\n目标用户：[描述]\n\n请提供3个创意方向，每个包含：\n1. 设计概念（图文结合/纯文字/图形标志）\n2. 视觉元素建议（形状/线条/负空间运用）\n3. 配色建议\n4. 字体风格建议\n5. 设计理念说明（为什么这样设计）\n\n注意：提供创意方向而非具体设计稿。'},
+];
+
+let activeCat = 'all';
+
+function renderPrompts(filtered){
+const grid=document.getElementById('promptGrid');
+const empty=document.getElementById('emptyState');
+if(filtered.length===0){
+grid.innerHTML='';
+empty.style.display='block';
+return;
+}
+empty.style.display='none';
+grid.innerHTML=filtered.map((p,i)=>{
+const catLabel={office:'办公效率',write:'写作创作',code:'编程开发',market:'营销推广',learn:'学习成长',design:'设计创意'};
+const promptHTML=p.prompt
+.replace(/\[([^\]]+)\]/g,'<span class="placeholder">[$1]</span>')
+.replace(/\n/g,'<br>');
+return `<div class="prompt-card cat-${p.cat}">
+<span class="pcat">${catLabel[p.cat]||p.cat}</span>
+<h3>${escHtml(p.title)}</h3>
+<div class="pdesc">${escHtml(p.desc)}</div>
+<div class="prompt-body">${promptHTML}</div>
+<div class="btn-row">
+<button class="btn btn-primary" onclick="copyPrompt(${i},this)" data-idx="${i}">📋 复制提示词</button>
+</div></div>`;
+}).join('');
+}
+
+function escHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+let currentFiltered=[];
+
+function filterPrompts(){
+const q=document.getElementById('searchInput').value.toLowerCase().trim();
+let result=prompts;
+if(activeCat!=='all') result=result.filter(p=>p.cat===activeCat);
+if(q) result=result.filter(p=>p.title.includes(q)||p.desc.includes(q)||p.prompt.includes(q)||p.cat.includes(q));
+currentFiltered=result;
+renderPrompts(result);
+}
+
+function selectCategory(cat,btn){
+activeCat=cat;
+document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('searchInput').value='';
+filterPrompts();
+}
+
+function copyPrompt(idx,btn){
+const p=currentFiltered[idx];
+if(!p) return;
+navigator.clipboard.writeText(p.prompt).then(()=>{
+const origText=btn.textContent;
+btn.textContent='✅ 已复制';
+btn.style.background='#10b981';
+setTimeout(()=>{
+btn.textContent=origText;
+btn.style.background='';
+},1500);
+showToast();
+}).catch(()=>showToast('复制失败，请手动选择复制'));
+}
+
+function showToast(msg){
+const t=document.getElementById('toast');
+t.textContent=msg||'✅ 已复制，粘贴到 AI 工具中使用';
+t.classList.add('show');
+setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+// Init
+filterPrompts();
+</script>
+
+<!-- Baidu auto-push -->
+<script>(function(){var bp=document.createElement('script');bp.src='https://zz.bdstatic.com/linksubmit/push.js';var s=document.getElementsByTagName('script')[0];s.parentNode.insertBefore(bp,s);})();</script>
+</body>
+</html>
